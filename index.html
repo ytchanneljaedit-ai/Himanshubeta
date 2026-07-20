@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ACCESS GENERATOR | YUVRAJ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e17;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 28px;
+            padding: 40px 36px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header .icon {
+            font-size: 40px;
+            background: linear-gradient(135deg, #00d4ff, #7b2ffc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 8px;
+        }
+        .header .sub {
+            color: rgba(255,255,255,0.4);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        .header .sub i { color: #ffd700; }
+        .logo-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.1);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .logo-img:hover {
+            border-color: #f7971e;
+            transform: scale(1.05);
+        }
+        .img-upload-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px dashed rgba(255,255,255,0.15);
+            border-radius: 8px;
+            padding: 6px 12px;
+            color: rgba(255,255,255,0.4);
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 6px;
+            display: inline-block;
+        }
+        .img-upload-btn:hover {
+            border-color: #f7971e;
+            color: #fff;
+        }
+        .img-upload-btn input {
+            display: none;
+        }
+        .tutorial {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+        }
+        .tutorial h3 {
+            color: #ffd700;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tutorial .step {
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 4px;
+        }
+        .tutorial .step strong { color: #f7971e; }
+        .tutorial .example {
+            background: rgba(0,0,0,0.3);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 11px;
+            color: #64ffda;
+            word-break: break-all;
+            font-family: monospace;
+            margin: 8px 0 4px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .provider-section { margin-bottom: 20px; }
+        .provider-section .label {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .provider-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+        .provider-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 12px 4px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 10px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .provider-btn:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: #f7971e;
+            transform: translateY(-2px);
+        }
+        .provider-btn i { font-size: 20px; margin-bottom: 4px; }
+        .provider-btn .name { font-weight: 500; }
+        .provider-btn.google i { color: #DB4437; }
+        .provider-btn.facebook i { color: #1877F2; }
+        .provider-btn.apple i { color: #A2AAAD; }
+        .provider-btn.x i { color: #ffffff; }
+        .provider-btn.vk i { color: #0077FF; }
+        .safe-note {
+            color: #64ffda;
+            font-size: 11px;
+            text-align: center;
+            margin-top: 8px;
+            background: rgba(0,212,255,0.04);
+            padding: 6px;
+            border-radius: 8px;
+            border: 1px solid rgba(0,212,255,0.06);
+        }
+        .input-section textarea {
+            width: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #ccd6f6;
+            font-size: 13px;
+            resize: vertical;
+            min-height: 70px;
+            font-family: monospace;
+            transition: border-color 0.3s;
+        }
+        .input-section textarea:focus {
+            outline: none;
+            border-color: #f7971e;
+        }
+        .input-section textarea::placeholder {
+            color: rgba(255,255,255,0.15);
+        }
+        .input-hint {
+            color: rgba(255,255,255,0.2);
+            font-size: 11px;
+            margin-top: 6px;
+            display: block;
+        }
+        .generate-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            border: none;
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0b0e1a;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(247, 151, 30, 0.3);
+        }
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .response-box {
+            margin-top: 18px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 14px;
+            padding: 16px 18px;
+            border: 1px solid rgba(255,255,255,0.04);
+            display: none;
+            max-height: 500px;
+            overflow: auto;
+        }
+        .response-box.show { display: block; }
+        .token-access-box {
+            background: rgba(0,212,255,0.04);
+            border: 2px solid #64ffda;
+            border-radius: 12px;
+            padding: 14px;
+            margin: 0 0 10px 0;
+            position: relative;
+        }
+        .token-access-box .label {
+            color: #64ffda;
+            font-size: 11px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .token-access-box .token-value {
+            color: #ffd700;
+            font-size: 12px;
+            word-break: break-all;
+            font-family: monospace;
+            padding-right: 50px;
+        }
+        .copy-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid #64ffda;
+            color: #64ffda;
+            padding: 4px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.3s;
+        }
+        .copy-btn:hover {
+            background: #64ffda;
+            color: #0b0e1a;
+        }
+        .copy-btn.copied {
+            background: #64ffda;
+            color: #0b0e1a;
+        }
+        .json-display {
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 8px;
+            color: rgba(255,255,255,0.7);
+            font-size: 11px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            font-family: monospace;
+            border: 1px solid rgba(255,255,255,0.04);
+            max-height: 200px;
+            overflow: auto;
+        }
+        .error-display {
+            color: #ff6b6b;
+            padding: 10px;
+            background: rgba(255,0,0,0.04);
+            border-radius: 8px;
+            border: 1px solid rgba(255,0,0,0.1);
+            white-space: pre-wrap;
+            word-break: break-all;
+            font-size: 13px;
+        }
+        .player-info {
+            background: rgba(0,212,255,0.03);
+            border: 1px solid rgba(0,212,255,0.06);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+        .player-info .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+        .player-info .row .val {
+            color: #fff;
+            font-weight: 500;
+        }
+        .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #0b0e1a;
+            border-top: 2px solid #ffd700;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .spinner.active { display: inline-block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: rgba(255,255,255,0.15);
+            font-size: 11px;
+        }
+        .footer a {
+            color: rgba(255,255,255,0.25);
+            text-decoration: none;
+        }
+        .footer a:hover { color: #ffd700; }
+        .footer i { margin: 0 4px; }
+        .credit-status {
+            text-align: center;
+            margin: 8px 0 12px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+        }
+        .credit-status span {
+            color: #ffd700;
+            font-weight: 700;
+        }
+        .admin-toggle {
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.1);
+            font-size: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 6px;
+            transition: color 0.2s;
+        }
+        .admin-toggle:hover { color: rgba(255,255,255,0.3); }
+        .admin-panel {
+            display: none;
+            margin-top: 12px;
+            padding: 14px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 12px;
+        }
+        .admin-panel.show { display: block; }
+        .admin-panel .row {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .admin-panel input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+        }
+        .admin-panel input:focus { border-color: #ffd700; }
+        .admin-panel .btn-sm {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ffd700, #f59e0b);
+            color: #000;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .admin-panel .btn-sm:hover { opacity: 0.85; }
+        .admin-panel .btn-danger {
+            background: linear-gradient(135deg, #ff5252, #d32f2f);
+            color: #fff;
+        }
+        .admin-panel .label-sm {
+            color: rgba(255,255,255,0.3);
+            font-size: 11px;
+            display: block;
+            margin-top: 4px;
+        }
+        .admin-login-box {
+            display: none;
+            margin-top: 10px;
+            padding: 12px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 10px;
+        }
+        .admin-login-box.show { display: block; }
+        .admin-login-box .row { display: flex; gap: 8px; }
+        .admin-login-box input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+        }
+        .admin-login-box input:focus { border-color: #00d4ff; }
+        .admin-login-box .btn-sm {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #00d4ff, #7b2ffc);
+            color: #fff;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .admin-login-box .btn-sm:hover { opacity: 0.85; }
+        @media (max-width: 600px) {
+            .container { padding: 28px 20px; }
+            .provider-grid { grid-template-columns: repeat(3, 1fr); }
+            .header h1 { font-size: 20px; }
+            .logo-img { width: 60px; height: 60px; }
+        }
+        @media (max-width: 400px) {
+            .provider-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f7971e; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+
+    <!-- HEADER WITH IMAGE -->
+    <div class="header">
+        <div style="position:relative;display:inline-block;">
+            <img id="logoImage" class="logo-img" src="" alt="Logo" style="background:#1a1f2f;"/>
+            <div style="text-align:center;">
+                <label class="img-upload-btn" id="imgUploadLabel" style="display:none;">
+                    <i class="fas fa-camera"></i> Change Photo
+                    <input type="file" id="imgUpload" accept="image/*" />
+                </label>
+            </div>
+        </div>
+        <div class="icon" style="font-size:24px;margin-top:4px;"><i class="fas fa-key"></i></div>
+        <h1>ACCESS GENERATOR</h1>
+        <div class="sub">by <i class="fas fa-crown"></i> <span id="devName">YUVRAJ</span></div>
+        <button class="admin-toggle" id="adminToggle"><i class="fas fa-user-cog"></i> Admin</button>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div class="admin-login-box" id="adminLoginBox">
+        <div style="color:#00d4ff;font-size:12px;font-weight:600;margin-bottom:6px;">
+            <i class="fas fa-lock"></i> Admin Login
+        </div>
+        <div class="row">
+            <input type="password" id="adminPassInput" placeholder="Enter admin password" />
+            <button class="btn-sm" id="adminLoginBtn">Login</button>
+        </div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.15);margin-top:4px;">Default: yuvrajonly</div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="admin-panel" id="adminPanel">
+        <div style="color:#ffd700;font-size:12px;font-weight:600;margin-bottom:6px;">
+            <i class="fas fa-crown"></i> Admin Panel
+        </div>
+        <div class="row">
+            <input type="text" id="adminImgUrl" placeholder="Image URL" />
+            <button class="btn-sm" id="adminImgBtn">Update</button>
+        </div>
+        <span class="label-sm">Paste image URL and click Update</span>
+        <div class="row" style="margin-top:8px;">
+            <input type="text" id="adminNameInput" placeholder="Developer Name" />
+            <button class="btn-sm" id="adminNameBtn">Update</button>
+        </div>
+        <span class="label-sm">Change developer name</span>
+        <div class="row" style="margin-top:8px;">
+            <button class="btn-sm btn-danger" id="adminResetBtn" style="flex:1;">Reset Default Image</button>
+        </div>
+    </div>    <!-- TUTORIAL -->
+    <div class="tutorial">
+        <h3><i class="fas fa-info-circle"></i> HOW TO USE</h3>
+        <div class="step">
+            <strong>1️⃣</strong> Select Provider & Login below.<br/>
+            <span style="color:#64ffda;font-size:11px;">✅ Safe: Official Garena Server</span>
+        </div>
+        <div class="step">
+            <strong>2️⃣</strong> After login, copy the URL containing <strong>eat=</strong> parameter
+        </div>
+        <div class="example" id="exampleUrl">
+            https://discstore.recargajogo.com.br/?eat=850c3ca593e30d3ad0a56a18f854a12e833667d97c492759e0c19dfab27c4ef1cd2bada46592fa0bc4e82b091da4373633ae1671648904970ab06b8e1593dc9e7d9512d17a16ec71ed2864fec10878&lang=en&region=IND&account_id=2981670058&nickname=...
+        </div>
+        <div class="step" style="margin-top:6px;">
+            <strong>3️⃣</strong> Paste the <strong>Full URL</strong> or <strong>Eat Token</strong> below & click GENERATE
+        </div>
+    </div>
+
+    <!-- PROVIDERS -->
+    <div class="provider-section">
+        <span class="label"><i class="fas fa-shield-alt"></i> SELECT PROVIDER & LOGIN</span>
+        <div class="provider-grid">
+            <a href="https://auth.garena.com/universal/oauth?platform=8&response_type=code&locale=en-SG&client_id=100067&redirect_uri=https://api.ff.garena.co.id/auth/auth/callback_n?site=https://api-discountstore.gid.recargajogo.com.br/oauth/callback_redirect/" target="_blank" class="provider-btn google">
+                <i class="fab fa-google"></i>
+                <span class="name">Google</span>
+            </a>
+            <a href="https://auth.garena.com/universal/oauth?platform=3&response_type=code&locale=en-SG&client_id=100067&redirect_uri=https://api.ff.garena.co.id/auth/auth/callback_n?site=https://api-discountstore.gid.recargajogo.com.br/oauth/callback_redirect/" target="_blank" class="provider-btn facebook">
+                <i class="fab fa-facebook-f"></i>
+                <span class="name">Facebook</span>
+            </a>
+            <a href="https://auth.garena.com/universal/oauth?platform=10&response_type=code&locale=en-SG&client_id=100067&redirect_uri=https://api.ff.garena.co.id/auth/auth/callback_n?site=https://api-discountstore.gid.recargajogo.com.br/oauth/callback_redirect/" target="_blank" class="provider-btn apple">
+                <i class="fab fa-apple"></i>
+                <span class="name">Apple</span>
+            </a>
+            <a href="https://auth.garena.com/universal/oauth?platform=11&response_type=code&locale=en-SG&client_id=100067&redirect_uri=https://api.ff.garena.co.id/auth/auth/callback_n?site=https://api-discountstore.gid.recargajogo.com.br/oauth/callback_redirect/" target="_blank" class="provider-btn x">
+                <i class="fab fa-x-twitter"></i>
+                <span class="name">X</span>
+            </a>
+            <a href="https://auth.garena.com/universal/oauth?platform=5&response_type=code&locale=en-SG&client_id=100067&redirect_uri=https://api.ff.garena.co.id/auth/auth/callback_n?site=https://api-discountstore.gid.recargajogo.com.br/oauth/callback_redirect/" target="_blank" class="provider-btn vk">
+                <i class="fab fa-vk"></i>
+                <span class="name">VK</span>
+            </a>
+        </div>
+        <div class="safe-note"><i class="fas fa-check-circle"></i> Safe: Official Garena Server (No Scam Risk)</div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="input-section">
+        <textarea id="eatInput" placeholder="Paste URL or Eat token here..."></textarea>
+        <span class="input-hint"><i class="fas fa-info-circle"></i> Paste full URL containing eat= or just the token</span>
+    </div>
+
+    <!-- GENERATE -->
+    <button class="generate-btn" id="generateBtn" onclick="generateToken()">
+        <span id="btnText">🚀 GENERATE ACCESS</span>
+        <span id="btnSpinner" class="spinner"></span>
+    </button>
+
+    <!-- RESPONSE -->
+    <div id="responseBox" class="response-box">
+        <div id="playerInfo" class="player-info" style="display:none;"></div>
+        <div id="tokenAccessBox" class="token-access-box" style="display:none;">
+            <span class="label">🔑 TOKEN ACCESS</span>
+            <span class="token-value" id="tokenAccessValue"></span>
+            <button class="copy-btn" onclick="copyTokenAccess()">📋 COPY</button>
+        </div>
+        <div id="responseContent"></div>
+        <div id="creditStatus" class="credit-status" style="display:none;">
+            💰 Credits Left: <span id="creditsLeft">0</span>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <i class="fas fa-code"></i> Developed by <span id="devNameFooter">YUVRAJ</span>
+        &nbsp;·&nbsp; <i class="fas fa-shield-alt"></i> Secure
+    </div>
+
+</div><script>
+    // ============================================================
+    // CONFIG
+    // ============================================================
+    const ADMIN_PASSWORD = "yuvrajonly";
+    const API_URL = "https://ff-jwt-gen-api.lovable.app/api/public/token";
+    const DEFAULT_IMAGE = "";
+
+    // ============================================================
+    // STATE
+    // ============================================================
+    let currentTokenAccess = '';
+    let isAdmin = false;
+    let devName = localStorage.getItem('devName') || 'YUVRAJ';
+
+    // ============================================================
+    // DOM REFS
+    // ============================================================
+    const logoImage = document.getElementById('logoImage');
+    const imgUpload = document.getElementById('imgUpload');
+    const imgUploadLabel = document.getElementById('imgUploadLabel');
+    const adminToggle = document.getElementById('adminToggle');
+    const adminLoginBox = document.getElementById('adminLoginBox');
+    const adminPanel = document.getElementById('adminPanel');
+    const adminPassInput = document.getElementById('adminPassInput');
+    const adminLoginBtn = document.getElementById('adminLoginBtn');
+    const adminImgUrl = document.getElementById('adminImgUrl');
+    const adminImgBtn = document.getElementById('adminImgBtn');
+    const adminNameInput = document.getElementById('adminNameInput');
+    const adminNameBtn = document.getElementById('adminNameBtn');
+    const adminResetBtn = document.getElementById('adminResetBtn');
+    const devNameFooter = document.getElementById('devNameFooter');
+    const devNameHeader = document.getElementById('devName');
+
+    // ============================================================
+    // LOAD SAVED DATA
+    // ============================================================
+    function loadSavedImage() {
+        const savedImage = localStorage.getItem('logoImage');
+        if (savedImage && savedImage !== '') {
+            logoImage.src = savedImage;
+        } else {
+            logoImage.src = DEFAULT_IMAGE;
+        }
+    }
+
+    function loadDevName() {
+        devNameFooter.textContent = devName;
+        devNameHeader.textContent = devName;
+        adminNameInput.value = devName;
+    }
+
+    loadSavedImage();
+    loadDevName();
+
+    // ============================================================
+    // ADMIN LOGIN
+    // ============================================================
+    adminToggle.addEventListener('click', function() {
+        if (isAdmin) {
+            adminPanel.classList.remove('show');
+            adminLoginBox.classList.remove('show');
+            isAdmin = false;
+            imgUploadLabel.style.display = 'none';
+            return;
+        }
+        adminLoginBox.classList.toggle('show');
+        adminPassInput.value = '';
+        adminPassInput.focus();
+    });
+
+    adminLoginBtn.addEventListener('click', function() {
+        const pass = adminPassInput.value.trim();
+        if (pass === ADMIN_PASSWORD) {
+            isAdmin = true;
+            adminLoginBox.classList.remove('show');
+            adminPanel.classList.add('show');
+            imgUploadLabel.style.display = 'inline-block';
+            setResponse('success', '✅ Admin Login Successful!');
+            setTimeout(() => {
+                const box = document.getElementById('responseBox');
+                box.classList.remove('show');
+            }, 3000);
+        } else {
+            setResponse('error', '❌ Wrong Admin Password!');
+            adminPassInput.value = '';
+            adminPassInput.focus();
+            setTimeout(() => {
+                const box = document.getElementById('responseBox');
+                box.classList.remove('show');
+            }, 3000);
+        }
+    });
+
+    adminPassInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') adminLoginBtn.click();
+    });
+
+    // ============================================================
+    // IMAGE UPLOAD - File Picker
+    // ============================================================
+    imgUpload.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const imageData = event.target.result;
+                logoImage.src = imageData;
+                localStorage.setItem('logoImage', imageData);
+                setResponse('success', '✅ Image updated successfully!');
+                setTimeout(() => {
+                    const box = document.getElementById('responseBox');
+                    box.classList.remove('show');
+                }, 3000);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // ============================================================
+    // ADMIN: UPDATE IMAGE URL
+    // ============================================================
+    adminImgBtn.addEventListener('click', function() {
+        const url = adminImgUrl.value.trim();
+        if (!url) {
+            setResponse('error', '❌ Please enter an image URL');
+            return;
+        }
+        logoImage.src = url;
+        localStorage.setItem('logoImage', url);
+        adminImgUrl.value = '';
+        setResponse('success', '✅ Image URL updated successfully!');
+        setTimeout(() => {
+            const box = document.getElementById('responseBox');
+            box.classList.remove('show');
+        }, 3000);
+    });
+
+    // ============================================================
+    // ADMIN: UPDATE DEVELOPER NAME
+    // ============================================================
+    adminNameBtn.addEventListener('click', function() {
+        const name = adminNameInput.value.trim();
+        if (!name) {
+            setResponse('error', '❌ Please enter a name');
+            return;
+        }
+        devName = name;
+        localStorage.setItem('devName', name);
+        devNameFooter.textContent = name;
+        devNameHeader.textContent = name;
+        adminNameInput.value = '';
+        setResponse('success', '✅ Developer name updated!');
+        setTimeout(() => {
+            const box = document.getElementById('responseBox');
+            box.classList.remove('show');
+        }, 3000);
+    });
+
+    // ============================================================
+    // ADMIN: RESET DEFAULT IMAGE
+    // ============================================================
+    adminResetBtn.addEventListener('click', function() {
+        if (confirm('Reset to default image?')) {
+            localStorage.removeItem('logoImage');
+            logoImage.src = DEFAULT_IMAGE;
+            setResponse('success', '✅ Reset to default image!');
+            setTimeout(() => {
+                const box = document.getElementById('responseBox');
+                box.classList.remove('show');
+            }, 3000);
+        }
+    });
+
+    // ============================================================
+    // HELPERS
+    // ============================================================
+    function setResponse(type, message) {
+        const box = document.getElementById('responseBox');
+        const content = document.getElementById('responseContent');
+        const playerInfo = document.getElementById('playerInfo');
+        const tokenBox = document.getElementById('tokenAccessBox');
+        const creditStatus = document.getElementById('creditStatus');
+
+        box.classList.add('show');
+        content.innerHTML = '';
+        playerInfo.style.display = 'none';
+        tokenBox.style.display = 'none';
+        creditStatus.style.display = 'none';
+
+        if (type === 'success') {
+            content.innerHTML = `<div style="color:#64ffda;font-size:13px;margin-bottom:8px;">
+                <i class="fas fa-check-circle"></i> ${message}
+            </div>`;
+        } else if (type === 'error') {
+            content.innerHTML = `<div class="error-display"><strong>❌ Error:</strong> ${escapeHtml(message)}</div>`;
+        } else if (type === 'loading') {
+            content.innerHTML = `<div style="color:#ffd700;font-size:13px;">
+                <i class="fas fa-spinner fa-pulse"></i> ${message}
+            </div>`;
+        }
+    }
+
+    function setPlayerInfo(data) {
+        const playerInfo = document.getElementById('playerInfo');
+        const nickname = data.nickname || data.name || 'Unknown';
+        const account_id = data.account_id || data.uid || 'Unknown';
+        const region = data.region || 'IND';
+        const level = data.level || 'N/A';
+
+        playerInfo.style.display = 'block';
+        playerInfo.innerHTML = `
+            <div class="row"><span>👤 Nickname</span><span class="val">${escapeHtml(nickname)}</span></div>
+            <div class="row"><span>🆔 Account ID</span><span class="val">${escapeHtml(account_id)}</span></div>
+            <div class="row"><span>🌍 Region</span><span class="val">${escapeHtml(region)}</span></div>
+            <div class="row"><span>📊 Level</span><span class="val">${escapeHtml(level)}</span></div>
+        `;
+    }
+
+    function setTokenAccess(token) {
+        const tokenBox = document.getElementById('tokenAccessBox');
+        const tokenValue = document.getElementById('tokenAccessValue');
+        currentTokenAccess = token;
+        tokenBox.style.display = 'block';
+        tokenValue.textContent = token;
+    }
+
+    function setCreditsLeft(credits) {
+        const creditStatus = document.getElementById('creditStatus');
+        const creditsLeft = document.getElementById('creditsLeft');
+        if (credits !== undefined) {
+            creditStatus.style.display = 'block';
+            creditsLeft.textContent = credits;
+        }
+    }
+
+    function copyTokenAccess() {
+        const tokenValue = document.getElementById('tokenAccessValue').textContent;
+        const copyBtn = document.querySelector('.copy-btn');
+        
+        navigator.clipboard.writeText(tokenValue).then(() => {
+            copyBtn.textContent = '✅ COPIED!';
+            copyBtn.classList.add('copied');
+            setTimeout(() => {
+                copyBtn.textContent = '📋 COPY';
+                copyBtn.classList.remove('copied');
+            }, 2000);
+        }).catch(() => {
+            const textArea = document.createElement('textarea');
+            textArea.value = tokenValue;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            copyBtn.textContent = '✅ COPIED!';
+            setTimeout(() => {
+                copyBtn.textContent = '📋 COPY';
+            }, 2000);
+        });
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function extractEatToken(input) {
+        if (input.includes('http') || input.includes('?')) {
+            try {
+                const url = new URL(input);
+                const params = new URLSearchParams(url.search);
+                if (params.has('eat')) return params.get('eat');
+                if (url.hash && url.hash.includes('eat=')) {
+                    const fragmentParams = new URLSearchParams(url.hash.replace('#', ''));
+                    if (fragmentParams.has('eat')) return fragmentParams.get('eat');
+                }
+            } catch (e) {}
+        }
+        if (/^[a-fA-F0-9]{30,}$/.test(input.trim())) return input.trim();
+        const match = input.match(/eat[=:]\s*([a-fA-F0-9]+)/i);
+        if (match) return match[1];
+        const hexMatch = input.match(/([a-fA-F0-9]{30,})/);
+        if (hexMatch) return hexMatch[1];
+        return null;
+    }
+
+    // ============================================================
+    // GENERATE TOKEN
+    // ============================================================
+    async function generateToken() {
+        const input = document.getElementById('eatInput').value.trim();
+        const btn = document.getElementById('generateBtn');
+        const btnText = document.getElementById('btnText');
+        const spinner = document.getElementById('btnSpinner');
+
+        document.getElementById('responseBox').classList.remove('show');
+
+        if (!input) {
+            setResponse('error', 'Please enter a URL or Eat Token');
+            return;
+        }
+
+        const eatToken = extractEatToken(input);
+        if (!eatToken) {
+            setResponse('error', 'Could not extract Eat Token from the input');
+            return;
+        }
+
+        btn.disabled = true;
+        btnText.textContent = 'GENERATING...';
+        spinner.classList.add('active');
+        setResponse('loading', 'Converting Eat Token to Access Token...');
+
+        try {
+            const response = await fetch(`${API_URL}?eat_token=${eatToken}`, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'User-Agent': 'Mozilla/5.0'
+                }
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.token_access) {
+                setResponse('success', 'Access Token Generated Successfully!');
+                if (data.nickname || data.account_id || data.name || data.uid) {
+                    setPlayerInfo({
+                        nickname: data.nickname || data.name,
+                        account_id: data.account_id || data.uid,
+                        region: data.region,
+                        level: data.level
+                    });
+                }
+                setTokenAccess(data.token_access);
+                if (data.credits !== undefined) setCreditsLeft(data.credits);
+                const content = document.getElementById('responseContent');
+                content.innerHTML += `<div class="json-display">${escapeHtml(JSON.stringify(data, null, 2))}</div>`;
+            } else {
+                setResponse('error', data.error || data.message || 'Failed to generate access token');
+            }
+        } catch (error) {
+            setResponse('error', error.message || 'Connection failed. Please try again.');
+        } finally {
+            btn.disabled = false;
+            btnText.textContent = '🚀 GENERATE ACCESS';
+            spinner.classList.remove('active');
+        }
+    }
+
+    // ============================================================
+    // ENTER KEY SUPPORT
+    // ============================================================
+    document.getElementById('eatInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            generateToken();
+        }
+    });
+
+    document.getElementById('eatInput').addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = this.scrollHeight + 'px';
+    });
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    console.log('✅ ACCESS GENERATOR loaded!');
+    console.log('🔑 Admin Password: yuvrajonly');
+    console.log('👑 Developer: @YUVRAJ');
+</script>
+
+</body>
+</html>
